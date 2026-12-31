@@ -1307,6 +1307,8 @@ class ChannelCellMapParams(ChannelUiParameter, OrthoviewerSlicingMixin):
     background_correction_diameter: List[int]
     maxima_shape: int
     h_max: int | None
+    saturation: int | None
+    saturated_size_max: int | None
     detection_threshold: int
     relative_cut: float | None
     relative_cut_sigma: List[float] | None
@@ -1342,6 +1344,11 @@ class ChannelCellMapParams(ChannelUiParameter, OrthoviewerSlicingMixin):
             'maxima_shape': ParamLink(['detection', 'maxima_detection', 'shape'], self.tab.maximaShape),
             'h_max': ParamLink(['detection', 'maxima_detection', 'h_max'], self.tab.hMaxSinglet,
                                default=None, missing_ok=True),
+            'saturation': ParamLink(['detection', 'maxima_detection', 'saturation'], self.tab.saturationSinglet,
+                                    default=None, missing_ok=True),
+            # None is no limit. A config without the setting has the limit of the detector
+            'saturated_size_max': ParamLink(['detection', 'maxima_detection', 'saturated_size_max'],
+                                            self.tab.saturatedSizeMaxSinglet, default=30, missing_ok=True),
             'detection_threshold': ParamLink(['detection', 'shape_detection', 'threshold'], self.tab.detectionThreshold),
             'relative_cut': ParamLink(['detection', 'shape_detection', 'relative_cut'], self.tab.relativeCutSinglet,
                                       default=None, missing_ok=True),
